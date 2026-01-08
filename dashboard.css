@@ -1,0 +1,470 @@
+/* Import font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap');
+
+/* Style untuk dashboard: sidebar, tabel, modal, button, dark mode, avatar. */
+
+/* RESET dasar */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ============================================================
+   LIGHT MODE UTAMA (default)
+   ============================================================ */
+body {
+  background: linear-gradient(135deg, #ffeef6, #fff7fb);
+  min-height: 100vh;
+  display: flex;
+  color: #333;
+  transition: 0.3s ease;
+}
+
+/* ============================================================
+   DARK MODE — aktif jika <body class="dark">
+   ============================================================ */
+body.dark {
+  background: linear-gradient(135deg, #2d1f27, #3a2531);
+  color: #f8d8e8;
+}
+
+/* DARK MODE warna container */
+body.dark .sidebar {
+  background-color: #3e2a37;
+  border-right-color: #6b4b5d;
+}
+
+body.dark .main-content {
+  color: #f8d8e8;
+}
+
+body.dark .table th {
+  background-color: #4b3342;
+  color: #f8d8e8;
+}
+
+body.dark .table td {
+  background-color: #3e2835;
+  color: #f6e1ea;
+}
+
+body.dark .modal-content {
+  background-color: #3e2835;
+  color: #f6e1ea;
+}
+
+body.dark input,
+body.dark select {
+  background-color: #4a3340;
+  color: #ffeef6;
+  border-color: #6b4b5d;
+}
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+
+.sidebar {
+  width: 240px;
+  background-color: #fff;
+  border-right: 1px solid #f3dbe7;
+  transition: width 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.sidebar.collapsed {
+  width: 70px;
+}
+
+/* Header sidebar */
+.sidebar-header {
+  text-align: center;
+  padding: 1.5rem;
+  font-weight: 600;
+  color: #d36fa8;
+  border-bottom: 1px solid #f3dbe7;
+}
+
+/* Menu item */
+.menu-item {
+  padding: 0.8rem 1.5rem;
+  cursor: pointer;
+  color: #5a3350;
+  font-weight: 500;
+  border-left: 3px solid transparent;
+  transition: 0.2s;
+}
+
+.menu-item:hover {
+  background-color: #fff0f6;
+  border-left: 3px solid #f7a9cf;
+  color: #d36fa8;
+}
+
+.menu-item.active {
+  background-color: #fff0f6;
+  border-left: 3px solid #f7a9cf;
+  color: #d36fa8;
+}
+
+/* Tombol collapsible sidebar */
+.toggle-btn {
+  position: absolute;
+  right: -15px;
+  top: 20px;
+  background-color: #d36fa8;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  color: white;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(211,111,136,0.18);
+}
+/* ====== HIDE TEXT WHEN SIDEBAR COLLAPSED ====== */
+.sidebar.collapsed .sidebar-header {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sidebar.collapsed .menu-item {
+  padding-left: 1rem;
+  text-align: center;
+}
+
+.sidebar.collapsed .menu-item::after {
+  display: none;
+}
+
+/* HIDE TEXT INSIDE MENU */
+.sidebar.collapsed .menu-item {
+  font-size: 0; /* hide text */
+}
+
+/* OPTIONAL: If your menu has icons later */
+.sidebar.collapsed .menu-item i {
+  font-size: 1.3rem;
+  margin-right: 0;
+}
+
+
+/* ============================================================
+   DARK MODE TOGGLE BUTTON — bentuk switch icon
+   ============================================================ */
+
+.dark-toggle {
+  width: 45px;
+  height: 24px;
+  border-radius: 30px;
+  background-color: #d36fa8;
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dark-toggle span {
+  position: absolute;
+  transition: 0.25s ease;
+  font-size: 1rem;
+  color: white;
+}
+
+/* Mode gelap icon berubah posisi */
+body.dark .dark-toggle {
+  background-color: #bb6f9d;
+}
+
+body.dark .dark-toggle span {
+  transform: translateX(-10px);
+}
+
+/* ============================================================
+   MAIN CONTENT
+   ============================================================ */
+
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  transition: 0.3s;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn {
+  background-color: #f7a9cf;
+  color: white;
+  border: none;
+  padding: 0.55rem 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+  box-shadow: 0 6px 18px rgba(247,169,207,0.12);
+}
+
+.btn:hover {
+  background-color: #e68fbf;
+}
+
+/* ============================================================
+   AVATAR BULAT (huruf / foto)
+   ============================================================ */
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: #f7a9cf;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 600;
+  font-size: 1rem;
+  object-fit: cover;
+}
+
+/* DARK MODE avatar border */
+body.dark .avatar {
+  border: 2px solid #e3adc8;
+}
+
+/* ============================================================
+   SEARCH & FILTER CONTROLS
+   ============================================================ */
+
+.controls input,
+.controls select {
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid #f0d8e6;
+  background: white;
+  outline: none;
+}
+
+/* ============================================================
+   TABLE + SORTABLE HEADER
+   ============================================================ */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(211,111,136,0.06);
+}
+
+/* Header tabel bisa di-click untuk sorting */
+.table th {
+  padding: 12px 16px;
+  background-color: #fff7fb;
+  color: #5a3350;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+}
+
+.table th:hover {
+  background-color: #ffe3f2;
+}
+
+/* Icon arah sorting */
+.table th.sorted-asc::after {
+  content: "▲";
+  font-size: 0.7rem;
+  position: absolute;
+  right: 10px;
+}
+
+.table th.sorted-desc::after {
+  content: "▼";
+  font-size: 0.7rem;
+  position: absolute;
+  right: 10px;
+}
+
+.table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f3dbe7;
+}
+
+/* ============================================================
+   BADGE STATUS + BADGE DEADLINE
+   ============================================================ */
+.badge {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Deadline mepet */
+.badge-warning {
+  background: #fff5d6;
+  color: #b87b00;
+}
+
+/* Deadline lewat */
+.badge-danger {
+  background: #ffd6e0;
+  color: #d94169;
+}
+
+/* ============================================================
+   CATEGORY COLOR TAG
+   ============================================================ */
+.cat-tag {
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-block;
+  color: #fff;
+}
+
+/* Warna kategori (acak tapi lembut) */
+.cat-dev { background-color: #a873e8; }
+.cat-admin { background-color: #ef90b9; }
+.cat-docs { background-color: #74b9ff; }
+.cat-ui { background-color: #ffb878; }
+
+/* ============================================================
+   NOTIFICATION TOAST
+   ============================================================ */
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 0.9rem 1.25rem;
+  border-radius: 10px;
+  color: white;
+  font-weight: 500;
+  box-shadow: 0 8px 30px rgba(211,111,136,0.15);
+  z-index: 1100;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+  body { flex-direction: column; }
+  .main-content { padding: 1rem; }
+}
+
+/* ============================
+        MODAL OVERLAY
+============================ */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.modal.active {
+  display: flex;
+}
+
+/* ============================
+        MODAL CONTENT
+============================ */
+.modal-content {
+  background: #ffffff;
+  width: 380px;
+  padding: 1.8rem;
+  border-radius: 14px;
+  box-shadow: 0px 8px 30px rgba(0, 0, 0, 0.15);
+  animation: popup 0.2s ease;
+}
+
+@keyframes popup {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.modal-content h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #333;
+  text-align: center;
+}
+
+/* ============================
+        INPUT & SELECT
+============================ */
+.modal-content input,
+.modal-content select {
+  width: 100%;
+  padding: 0.55rem 0.8rem;
+  margin-bottom: 0.9rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+  background: #fafafa;
+  transition: border 0.2s, background 0.2s;
+}
+
+.modal-content input:focus,
+.modal-content select:focus {
+  border-color: #6a5acd;
+  background: #fff;
+  outline: none;
+}
+
+/* ============================
+        BUTTONS
+============================ */
+.modal-content .btn {
+  flex: 1;
+  padding: 0.55rem;
+  border-radius: 8px;
+  border: none;
+  background: #6a5acd;
+  color: white;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.modal-content .btn:hover {
+  background: #5848c2;
+}
+
+.modal-content .cancel-btn {
+  background: #ff6b8a !important;
+}
+
+.modal-content .cancel-btn:hover {
+  background: #e05572 !important;
+}
+
+/* ============================
+        BUTTON ROW
+============================ */
+.modal-content .btn-row {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}

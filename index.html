@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TodoList Login</title>
+
+  <!-- Halaman login, input email & password, dan tombol dark mode. -->
+
+  <!-- Login CSS -->
+  <link rel="stylesheet" href="login.css" />
+
+  <!-- Icon toggle styling -->
+  <style>
+    /* Dark mode toggle icon */
+    .theme-toggle {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 1.6rem;
+      cursor: pointer;
+      user-select: none;
+      transition: 0.3s ease;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =======================================
+       DARK MODE TOGGLE BUTTON
+       ======================================= -->
+  <!-- Icon akan berubah: ☀ → 🌙 -->
+  <div class="theme-toggle" id="themeToggle">🌙</div>
+
+  <div class="container">
+    <h1 class="judul">Todo List Application</h1>
+
+    <div class="form-login">
+      <form id="loginForm">
+        <!-- Email -->
+        <div class="input-group">
+          <label for="email">Email</label>
+          <input autocomplete="off" type="email" id="email" placeholder="Masukkan email anda" required />
+        </div>
+
+        <!-- Password -->
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input autocomplete="off" type="password" id="password" placeholder="Masukkan password anda" required />
+        </div>
+
+        <button type="submit" class="btn-login">Login</button>
+        <p class="error-message" id="errorMsg"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Script Login -->
+  <script src="script.js"></script>
+
+  <!-- =======================================
+       DARK MODE SCRIPT
+       ======================================= -->
+  <script>
+    /*
+      Dark mode toggle untuk halaman login.
+      - Menyimpan pilihan user ke localStorage
+      - Icon berubah otomatis (🌙 / 🔆)
+    */
+
+    const toggle = document.getElementById("themeToggle");
+
+    // Load previous theme
+    if (localStorage.getItem("theme") === "dark") {
+      document.body.classList.add("dark");
+      toggle.textContent = "🔆"; // light icon
+    }
+
+    toggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+
+      if (document.body.classList.contains("dark")) {
+        toggle.textContent = "🔆"; // switch to light icon
+        localStorage.setItem("theme", "dark");
+      } else {
+        toggle.textContent = "🌙"; // switch to dark icon
+        localStorage.setItem("theme", "light");
+      }
+    });
+  </script>
+
+</body>
+</html>

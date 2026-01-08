@@ -1,0 +1,159 @@
+/* Import font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap');
+
+/* Desain halaman login: warna, tombol, input, dan dark mode. */
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ============================================================
+   LIGHT MODE BACKGROUND (default)
+   ============================================================ */
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #fff7fb, #ffeef6);
+  transition: 0.3s ease;
+}
+
+/* ============================================================
+   DARK MODE LOGIN PAGE
+   ============================================================ */
+body.dark {
+  background: linear-gradient(135deg, #2d1f27, #3a2531);
+  color: #f6ddea;
+}
+
+/* LOGIN CARD */
+.container {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(211,111,136,0.08);
+  width: 360px;
+  text-align: center;
+  transition: 0.3s ease;
+}
+
+/* Card khusus dark mode */
+body.dark .container {
+  background: #3a2433;
+  box-shadow: 0 8px 30px rgba(255,155,200,0.1);
+}
+
+/* Judul */
+.judul {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+  color: #5a3350;
+}
+
+/* Judul dark mode */
+body.dark .judul {
+  color: #fce6f2;
+}
+
+/* Form */
+.form-login {
+  width: 100%;
+}
+
+/* Input wrapper */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 0.9rem;
+  text-align: left;
+}
+
+/* Label */
+label {
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: #5a3350;
+  margin-bottom: 0.35rem;
+}
+
+/* Label dark mode */
+body.dark label {
+  color: #f3d3e5;
+}
+
+/* Input field */
+input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #f3dbe7;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+/* Input saat focus */
+input:focus {
+  border-color: #d36fa8;
+  box-shadow: 0 0 0 4px rgba(211,111,136,0.12);
+}
+
+/* Input dark mode */
+body.dark input {
+  background: #4b3340;
+  color: #ffeef6;
+  border-color: #6b4b5d;
+}
+
+/* Input dark mode focus */
+body.dark input:focus {
+  border-color: #ffadd8;
+  box-shadow: 0 0 0 4px rgba(255,190,220,0.15);
+}
+
+/* Login button */
+.btn-login {
+  width: 100%;
+  background-color: #f7a9cf;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin-top: 0.4rem;
+}
+
+/* Hover */
+.btn-login:hover {
+  background-color: #e68fbf;
+}
+
+/* Dark mode button */
+body.dark .btn-login {
+  background-color: #d36fa8;
+}
+
+body.dark .btn-login:hover {
+  background-color: #bb5f92;
+}
+
+/* Error message */
+.error-message {
+  color: #ff4d6e;
+  font-size: 0.85rem;
+  margin-top: 0.6rem;
+  height: 18px;
+}
+
+/* Error dark mode */
+body.dark .error-message {
+  color: #ff99b3;
+}
